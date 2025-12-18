@@ -272,6 +272,7 @@ impl Ui {
         &self,
         stdout: &mut io::Stdout,
         file_name: &str,
+        commit_hash: Option<&str>,
         hunks: &[DiffHunk],
         scroll_offset: usize,
     ) -> io::Result<()> {
@@ -280,7 +281,10 @@ impl Ui {
 
         // Header
         execute!(stdout, MoveTo(start_x, 0))?;
-        let header = format!(" {} ", file_name);
+        let header = match commit_hash {
+            Some(hash) => format!(" {} [{}] ", file_name, hash),
+            None => format!(" {} ", file_name),
+        };
         let header_padded = format!("{:<width$}", header, width = diff_width);
         write!(
             stdout,

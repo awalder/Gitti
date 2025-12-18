@@ -192,7 +192,17 @@ impl App {
                 } else {
                     "No files"
                 };
-                self.ui.draw_diff_panel(stdout, file_name, &self.diff_hunks, self.scroll_offset)?;
+                let commit_hash = if !self.commits.is_empty() {
+                    let commit = &self.commits[self.selected_commit];
+                    if commit.is_local_changes {
+                        None
+                    } else {
+                        Some(commit.short_sha.as_str())
+                    }
+                } else {
+                    None
+                };
+                self.ui.draw_diff_panel(stdout, file_name, commit_hash, &self.diff_hunks, self.scroll_offset)?;
                 
                 let total = self.total_diff_lines();
                 let visible = (self.ui.term_height - 3) as usize;
