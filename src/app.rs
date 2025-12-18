@@ -370,10 +370,12 @@ impl App {
                                 KeyCode::Down => {
                                     let _ = self.select_next_file();
                                 }
-                                KeyCode::Char('k') => self.scroll_up(),
-                                KeyCode::Char('j') => self.scroll_down(),
-                                KeyCode::PageUp => self.page_up(),
-                                KeyCode::PageDown => self.page_down(),
+KeyCode::Char('h') => { let _ = self.select_prev_commit(); },
+                                 KeyCode::Char('l') => { let _ = self.select_next_commit(); },
+                                 KeyCode::Char('j') => { let _ = self.select_next_file(); },
+                                 KeyCode::Char('k') => { let _ = self.select_prev_file(); },
+                                 KeyCode::PageUp => self.page_up(),
+                                 KeyCode::PageDown => self.page_down(),
                                 KeyCode::Char('m') => {
                                     self.mouse_enabled = !self.mouse_enabled;
                                     if self.mouse_enabled {

@@ -458,7 +458,7 @@ impl Ui {
         };
         
         let mouse_status = if mouse_enabled { "m:Mouse" } else { "m:Select" };
-        let controls = format!(" b:Branch │ ←→ Commits │ ↑↓ Files │ j/k Scroll │ {} │ q Quit ", mouse_status);
+        let controls = format!(" b:Branch │ ←→ Commits │ h/l Commits │ j/k Files │ {} │ q Quit ", mouse_status);
         let right_padding = (self.term_width as usize).saturating_sub(controls.len() + scroll_info.len());
         let status = format!("{}{:>width$}{}", controls, "", scroll_info, width = right_padding);
         

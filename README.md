@@ -40,9 +40,10 @@ gitti -C 10              # 10 lines of context (default: 5)
 | Key | Action |
 |-----|--------|
 | `b` | Select branch |
-| `←` / `→` | Select commit |
+| `←` / `→` | Select commit (arrow keys) |
+| `h` / `l` | Select commit (hjkl) |
 | `↑` / `↓` | Select file |
-| `j` / `k` | Scroll diff (3 lines) |
+| `j` / `k` | Select file (hjkl) |
 | `PgUp` / `PgDn` | Scroll diff (page) |
 | `m` | Toggle mouse/select mode |
 | `q` | Quit |
